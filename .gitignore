@@ -1,0 +1,30 @@
+# --- Dependencies ---
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# --- Secrets (CRITICAL) ---
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+
+# Specific Workspace Secrets
+apps/web/.env
+apps/web/.env.local
+apps/api/.env
+
+# --- Next.js Build Output ---
+.next/
+out/
+build/
+dist/
+
+# --- System Files ---
+.DS_Store
+Thumbs.db
+
+# --- Editor Directories ---
+.vscode/
+.idea/
