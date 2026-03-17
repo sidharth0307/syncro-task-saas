@@ -29,8 +29,9 @@ const httpServer = http.createServer(app);
 // 6. Initialize Socket.io
 const io = new Server(httpServer, {
   cors: {
-    origin: 'http://localhost:3000', // Match your frontend URL
-    methods: ['GET', 'POST']
+    origin: process.env.FRONTEND_URL,
+    methods: ['GET', 'POST'],
+    credentials: true 
   }
 });
 
@@ -39,9 +40,10 @@ initializeSocketIO(io);
 
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:3000',
+  origin: process.env.FRONTEND_URL,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
 }));
 app.use(express.json());
 

@@ -37,7 +37,7 @@ export default function TeamChat({ slug, orgId, userId, isOpen, onClose }: TeamC
 
   useEffect(() => {
     // 1. Define URL explicitly
-    const BACKEND_URL = 'http://localhost:5000';
+    const BACKEND_URL = process.env.NEXT_PUBLIC_SOCKET_URL;
 
     console.log(` [TeamChat] Connecting to ${BACKEND_URL} for Org: ${orgId}`);
 
